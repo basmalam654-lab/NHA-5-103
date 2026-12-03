@@ -1,4 +1,4 @@
-# Secrets and local settings (never commit)
+# Secrets and local settings
 profiles.yml
 .env
 *.env
@@ -13,6 +13,8 @@ __pycache__/
 *.pyc
 .venv/
 venv/
+.venv-dbt/
+.venv-project/
 .ipynb_checkpoints/
 
 # OS / editor

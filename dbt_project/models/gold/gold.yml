@@ -1,0 +1,210 @@
+
+version: 2
+
+models:
+
+  - name: dim_chokepoint
+    description: "Dimension table containing chokepoint information."
+    columns:
+      - name: chokepoint_id
+        description: "Unique numeric identifier for each chokepoint."
+        data_tests:
+          - unique
+          - not_null
+
+      - name: chokepoint_code
+        description: "Original chokepoint code from the source."
+        data_tests:
+          - unique
+          - not_null
+
+      - name: chokepoint_name
+        description: "Name of the chokepoint."
+
+      - name: latitude
+        description: "Latitude coordinate."
+
+      - name: longitude
+        description: "Longitude coordinate."
+
+  - name: dim_vessel_type
+    description: "Dimension table containing vessel types."
+    columns:
+      - name: vessel_type_id
+        description: "Unique identifier for each vessel type."
+        data_tests:
+          - unique
+          - not_null
+
+      - name: type_code
+        description: "Vessel type code."
+        data_tests:
+          - unique
+          - not_null
+
+      - name: type_name
+        description: "Readable vessel type name."
+
+      - name: is_cargo
+        description: "Indicates whether the vessel type is a cargo type."
+
+  - name: dim_event
+    description: "Dimension table containing disruption event details."
+    columns:
+      - name: event_id
+        description: "Unique identifier for each disruption event."
+        data_tests:
+          - unique
+          - not_null
+
+      - name: event_type_name
+        description: "Readable disruption event type."
+
+      - name: event_type
+        description: "Disruption event type code."
+
+      - name: event_name
+        description: "Name of the disruption event."
+
+      - name: alert_level
+        description: "Alert level of the event."
+
+      - name: country
+        description: "Country or countries affected by the event."
+
+      - name: start_date
+        description: "Event start date."
+
+      - name: end_date
+        description: "Event end date."
+
+      - name: severity_text
+        description: "Text describing event severity."
+
+      - name: latitude
+        description: "Event latitude."
+
+      - name: longitude
+        description: "Event longitude."
+
+  - name: dim_date
+    description: "Date dimension table containing calendar attributes."
+    columns:
+      - name: date_key
+        description: "Unique date key in YYYYMMDD format."
+        data_tests:
+          - unique
+          - not_null
+
+      - name: full_date
+        description: "Full calendar date."
+        data_tests:
+          - unique
+          - not_null
+
+      - name: year
+        description: "Calendar year."
+
+      - name: quarter
+        description: "Calendar quarter."
+
+      - name: month
+        description: "Calendar month."
+
+      - name: iso_week
+        description: "ISO week number."
+
+      - name: week_start_date
+        description: "Monday starting the week."
+
+      - name: day
+        description: "Day of the month."
+
+      - name: day_of_week
+        description: "Day of the week, Monday = 1 and Sunday = 7."
+
+      - name: is_weekend
+        description: "Indicates whether the date falls on a weekend."
+
+  - name: fact_daily_summary
+    description: "Daily vessel and capacity summary for each chokepoint."
+    columns:
+      - name: chokepoint_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_chokepoint')
+                field: chokepoint_id
+
+      - name: date_key
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_date')
+                field: date_key
+
+      - name: n_cargo
+        description: "Number of cargo vessels."
+
+      - name: n_total
+        description: "Total number of vessels."
+
+      - name: capacity_cargo
+        description: "Total cargo vessel capacity."
+
+      - name: capacity_total
+        description: "Total vessel capacity."
+
+  - name: fact_daily_transit
+    description: "Daily vessel counts and capacity by chokepoint and vessel type."
+    columns:
+      - name: chokepoint_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_chokepoint')
+                field: chokepoint_id
+
+      - name: date_key
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_date')
+                field: date_key
+
+      - name: vessel_type_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_vessel_type')
+                field: vessel_type_id
+
+      - name: vessel_count
+        description: "Number of vessels for the vessel type."
+
+      - name: capacity
+        description: "Total capacity for the vessel type."
+
+  - name: bridge_event_chokepoint
+    description: "Bridge table linking disruption events to affected chokepoints."
+    columns:
+      - name: event_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_event')
+                field: event_id
+
+      - name: chokepoint_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_chokepoint')
+                field: chokepoint_id

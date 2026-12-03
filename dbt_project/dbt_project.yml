@@ -1,0 +1,34 @@
+
+name: 'global_shipping_dw'
+version: '1.0.0'
+
+profile: 'global_shipping_dw'
+
+model-paths: ["models"]
+analysis-paths: ["analyses"]
+test-paths: ["tests"]
+seed-paths: ["seeds"]
+macro-paths: ["macros"]
+snapshot-paths: ["snapshots"]
+
+clean-targets:         # directories to be removed by `dbt clean`
+  - "target"
+  - "dbt_packages"
+
+dispatch:
+  - macro_namespace: dbt_utils
+    search_order: ['global_shipping_dw', 'dbt_utils']
+
+models:
+  global_shipping_dw:
+    bronze:
+      +schema: bronze
+      +materialized: table
+
+    silver:
+      +schema: silver
+      +materialized: table
+
+    gold:
+      +schema: gold
+      +materialized: table

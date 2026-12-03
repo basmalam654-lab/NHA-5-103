@@ -6,10 +6,4 @@ dbt-core
 dbt-sqlserver
 pyodbc
 sqlalchemy
-pandas
-numpy
-scipy
-matplotlib
-seaborn
-jupyter
 nbstripout
