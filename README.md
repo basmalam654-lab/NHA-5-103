@@ -29,8 +29,6 @@ data/raw/snapshot_2026-11-15/   frozen source CSV files
 scripts/                        load_staging.py (CSV -> staging schema)
 sql/setup/                      create_database.sql
 dbt_project/                    models (sources, bronze, silver, gold), macros, tests
-python/notebooks/               analysis notebooks
-python/src/                     shared Python code
 powerbi/                        the .pbix file
 docs/                           CONSTANTS.md, project documents, schema, data dictionary
 ```
