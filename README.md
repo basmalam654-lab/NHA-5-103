@@ -1,7 +1,7 @@
 # Global Shipping Disruption Analytics 🚢
 
 <p align="center">
-  <img src="docs/images/infographic.png" alt="Dashboard overview page" width="100%">
+  <img src="docs/images/infographic.png" alt="infographic page" width="100%">
 </p>
 
 **An end-to-end analytics project that turns raw IMF PortWatch shipping data into a SQL Server data warehouse (Python + dbt) and an interactive Power BI dashboard, measuring which maritime chokepoints the world depends on, how hard crises hit them, and how long traffic takes to recover.**
