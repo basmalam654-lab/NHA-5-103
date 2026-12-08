@@ -13,7 +13,7 @@
 ---
 
 ## Contents
-[Business problem](#-business-problem) · [Key findings](#-key-findings) · [Dashboard](#-dashboard) · [Architecture](#-architecture) · [Data model](#-data-model) · [Method](#-method-baseline-drop-and-recovery) · [Data quality](#-data-quality) · [How to run](#-how-to-run) · [Project structure](#-project-structure) · [Limitations](#-limitations) · [Team](#-team)
+[Business problem](#-business-problem) · [Key findings](#-key-findings) · [Dashboard](#-dashboard) · [Architecture](#-architecture) · [Data model](#-data-model) · [Method](#-method-baseline-drop-and-recovery) · [How to run](#-how-to-run) · [Project structure](#-project-structure) · [Team](#-team)
 
 ---
 
